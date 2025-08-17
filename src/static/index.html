@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Update Tool - Silverback</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>SILVERBACK</h1>
+                <span class="subtitle">Stock Update Tool</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-header">
+                        <h2>Upload Stock Report</h2>
+                        <p>Upload your "Stock Report.xlsx" file to process stock updates</p>
+                    </div>
+
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </div>
+                        <div class="upload-text">
+                            <h3>Drop your file here or <span class="browse-link">browse</span></h3>
+                            <p>Only .xlsx files named "Stock Report.xlsx" are accepted</p>
+                        </div>
+                        <input type="file" id="fileInput" accept=".xlsx" style="display: none;">
+                    </div>
+
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p class="progress-text" id="progressText">Processing...</p>
+                    </div>
+
+                    <div class="upload-result" id="uploadResult" style="display: none;">
+                        <div class="result-success">
+                            <div class="success-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20,6 9,17 4,12"/>
+                                </svg>
+                            </div>
+                            <h3>Processing Complete!</h3>
+                            <p>Your stock report has been processed successfully.</p>
+                        </div>
+
+                        <div class="download-section">
+                            <h4>Download Processed Files:</h4>
+                            <div class="download-buttons">
+                                <button class="download-btn" id="downloadCleaned">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7,10 12,15 17,10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    Cleaned Stock Report
+                                </button>
+                                <button class="download-btn" id="downloadZid">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7,10 12,15 17,10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    Zid Products Update
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="error-message" id="errorMessage" style="display: none;">
+                        <div class="error-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="15" y1="9" x2="9" y2="15"/>
+                                <line x1="9" y1="9" x2="15" y2="15"/>
+                            </svg>
+                        </div>
+                        <p id="errorText">An error occurred</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions-section">
+                <div class="instructions-card">
+                    <h3>How to Use</h3>
+                    <ol>
+                        <li>Ensure your Excel file is named exactly <strong>"Stock Report.xlsx"</strong></li>
+                        <li>The file should contain the required sheets: "Stock Report", "منتجات بها مشاكل", and "منتجات لا يجب تحديثها"</li>
+                        <li>Upload the file using the area above</li>
+                        <li>Wait for processing to complete</li>
+                        <li>Download the generated files: "cleaned_stock_report.xlsx" and "Zid-Products-update.xlsx"</li>
+                    </ol>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Silverback. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
