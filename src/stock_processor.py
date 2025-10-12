@@ -14,7 +14,7 @@ def clean_sku(sku):
         if sku.endswith('D') and sku[:-1].isdigit():
             sku = sku[:-1]
         # Remove 'v2' at the end (case-insensitive, with optional space)
-        sku = re.sub(r'\\s*v2$', '', sku, flags=re.IGNORECASE)
+        sku = re.sub(r'\s*v2$', '', sku, flags=re.IGNORECASE)
         # Remove trailing spaces
         sku = sku.strip()
     return sku
@@ -64,7 +64,7 @@ def process_excel_report(file_path: str, output_dir: str) -> Tuple[str, str]:
     # Step 2: Delete SKUs based on prefixes (case-insensitive)
     skus_to_delete_prefixes = [
         'Both-Jed', 'TRX-HG', 'loca', 'Advertising boxes', 'flanges', 'Wallbolt',
-        'wallanchor', 'Rackbolt', 'G-MMA', 'PR', 'wallanchor'
+        'wallanchor', 'Rackbolt', 'G-MMA', 'PR', 'wallanchor' ,'flangebolt18x100'
     ]
 
     # Create a regex pattern for all prefixes
